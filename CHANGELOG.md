@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.27.1] - 2026-12-02
+
+### Fixed
+
+- **TUI memory leak**: React is now loaded only after `NODE_ENV` is set to `production`, preventing the development build of `react-reconciler` from being selected at import time. The development build records a `performance.measure()` per render that is never freed, leaking memory steadily while the TUI is open.
+
 ## [3.27.0] - 2026-10-16
 
 ### Added
