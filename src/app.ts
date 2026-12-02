@@ -3,7 +3,6 @@
 import { realpathSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { CliVersionReader } from "./infrastructure/cli-metadata/query/CliVersionReader.js";
-import { Initializer as TuiInitializer} from "./presentation/tui/Initializer.js";
 import { Initializer as CliInitializer} from "./presentation/cli/Initializer.js";
 import { ARGV } from "./presentation/cli/Constants.js";
 
@@ -13,6 +12,9 @@ export async function runApp(): Promise<void> {
 
   if (process.argv.length === ARGV.NODE_AND_SCRIPT_ARG_COUNT) {
     process.env.NODE_ENV ??= "production";
+    const { Initializer: TuiInitializer } = await import(
+      "./presentation/tui/Initializer.js"
+    );
     await new TuiInitializer().launch(version);
     return;
   }
